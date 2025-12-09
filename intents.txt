@@ -1,0 +1,69 @@
+SMS
+---
+
+val uri = Uri.parse("smsto:0700000000")
+val intent = Intent(Intent.ACTION_SENDTO, uri)
+intent.putExtra("sms_body", "Hello there...")
+startActivity(context,intent,null)
+
+
+
+EMAIL
+-----
+
+val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", "example@test.com", null))
+emailIntent.putExtra(Intent.EXTRA_SUBJECT, "JOB APPLICATION")
+emailIntent.putExtra(Intent.EXTRA_TEXT, "Dear sir,....")
+startActivity(context,Intent.createChooser(emailIntent, "Send email..."),null)
+
+
+
+CAMERA
+------
+
+val takePictureIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+startActivityForResult(context as Activity,takePictureIntent, 1,null)
+
+
+
+STK
+---
+
+val simToolKitLaunchIntent: Intent = context.getPackageManager().getLaunchIntentForPackage("com.android.stk")!!
+if (simToolKitLaunchIntent != null) {
+	startActivity(context,simToolKitLaunchIntent,null)
+}
+
+
+
+SHARE
+-----
+
+val shareIntent = Intent(Intent.ACTION_SEND)
+shareIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+shareIntent.setType("text/plain")
+shareIntent.putExtra(Intent.EXTRA_TEXT, "Hello, download this app via https://www...")
+startActivity(context,shareIntent,null)
+
+
+
+CALL
+----
+
+val intent = Intent(Intent.ACTION_CALL, Uri.parse("tel:" + "0700000000"))
+if (ContextCompat.checkSelfPermission(
+    context,android.Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED
+) {
+ActivityCompat.requestPermissions(context as Activity,
+    arrayOf<String>(android.Manifest.permission.CALL_PHONE),1)
+} else {
+startActivity(context,intent,null)
+}
+
+
+
+
+CALL PERMISSIONS IN MANIFEST
+----------------------------
+<uses-feature android:name="android.hardware.telephony" android:required="false"/>
+<uses-permission android:name="android.permission.CALL_PHONE"/>
